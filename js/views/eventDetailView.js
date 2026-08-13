@@ -8,7 +8,8 @@
 import { qs, el, render, delegate, icon } from '../utils/dom.js';
 import { t, getLang } from '../utils/i18n.js';
 import { announce } from '../utils/a11y.js';
-import { formatDateTime, formatRelative } from '../utils/dateUtils.js';
+import { formatDateTime, formatRelative, isWithinForecastWindow } from '../utils/dateUtils.js';
+import { FORECAST_HORIZON_DAYS } from '../config/constants.js';
 import { eventRepository } from '../repositories/EventRepository.js';
 import { attendeeRepositoryFor } from '../repositories/AttendeeRepository.js';
 import { assignmentRepositoryFor } from '../repositories/AssignmentRepository.js';
@@ -310,15 +311,47 @@ async function loadMap() {
 
   render(mount, skeletonMap());
 
-  const url = await PlacesService.staticMapUrl({
-    lat: event.location.lat,
-    lng: event.location.lng,
-  });
+  const coords = { lat: event.location.lat, lng: event.location.lng };
+  const url = await PlacesService.staticMapUrl(coords);
 
   if (!url) {
     render(mount, inlineError(t('event.mapUnavailable')));
     return;
   }
+
+  // The map is an <img>, so there is no response to inspect: the only signal
+  // that the proxy is absent is the image failing to load. On the first
+  // failure, retry once against the direct provider URL — that is what makes
+  // the map work under a plain `npm run dev` as well as on Netlify. A second
+  // failure is a real failure.
+  let attempt = 0;
+  const handleImageError = async (imageEvent) => {
+    const image = imageEvent.target;
+    attempt += 1;
+
+    // Attempt 1: the proxy is missing (a plain static server), so try the
+    // provider directly with a local key.
+    if (attempt === 1) {
+      const direct = await PlacesService.staticMapUrl(coords, { forceDirect: true });
+      if (direct && direct !== url) {
+        image.src = direct;
+        return;
+      }
+    }
+
+    // Attempt 2: in production there is no local key, so the only realistic
+    // cause is a cold start timing out the serverless function. One retry
+    // against the same URL is usually warm. The cache-buster is required
+    // because the browser has already cached the failed response.
+    if (attempt <= 2) {
+      image.src = `${url}${url.includes('?') ? '&' : '?'}retry=${attempt}`;
+      return;
+    }
+
+    image
+      .closest('.map-figure')
+      ?.replaceWith(inlineError(t('event.mapUnavailable'), () => loadMap()));
+  };
 
   render(
     mount,
@@ -330,10 +363,7 @@ async function loadMap() {
         decoding: 'async',
         width: '640',
         height: '400',
-        // A dead map image should not leave a broken-image icon behind.
-        onError: (e) => {
-          e.target.closest('.map-figure')?.replaceWith(inlineError(t('event.mapUnavailable')));
-        },
+        onError: handleImageError,
       }),
       el('figcaption', {}, [
         el('p', { text: event.location.address || event.location.name }),
@@ -356,10 +386,25 @@ async function loadMap() {
 async function loadWeather() {
   const mount = qs('#weather-mount');
 
-  // Suppressed entirely for indoor events and dates beyond the horizon —
-  // an empty strip would read as a failure rather than as "not applicable".
+  // An outdoor event beyond the five-day horizon has no forecast to show, but
+  // rendering nothing at all reads as "the weather feature is broken" — which
+  // is exactly how it looked for an event four months out. Say why instead.
   if (!event.wantsForecast) {
-    render(mount, []);
+    const outOfRange =
+      event.isOutdoor &&
+      event.hasCoordinates &&
+      !event.isCancelled &&
+      !isWithinForecastWindow(event.startISO, FORECAST_HORIZON_DAYS);
+
+    render(
+      mount,
+      outOfRange
+        ? el('p', { class: 'notice' }, [
+            icon('clock'),
+            el('span', { text: t('weather.tooFarOut', { days: FORECAST_HORIZON_DAYS }) }),
+          ])
+        : []
+    );
     return;
   }
 

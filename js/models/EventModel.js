@@ -17,6 +17,24 @@ import { isValidISO, isWithinForecastWindow } from '../utils/dateUtils.js';
 import { validate, rules } from '../utils/validate.js';
 import { uid } from '../utils/id.js';
 
+/**
+ * Coerce a stored value to a coordinate, preserving "we don't know".
+ *
+ * The obvious `Number.isFinite(Number(value))` is wrong here: `Number(null)`
+ * is `0`, which is finite, so a venue typed by hand — which stores
+ * `lat: null` — would silently become latitude 0. That reads as a real
+ * coordinate everywhere downstream, and the event ends up mapped to Null
+ * Island with a forecast for the Gulf of Guinea.
+ *
+ * @param {unknown} value
+ * @returns {number|null}
+ */
+function toCoordinate(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
 export class EventModel {
   /**
    * @param {object} [data]
@@ -37,8 +55,8 @@ export class EventModel {
     this.location = {
       name: data.location?.name ?? '',
       address: data.location?.address ?? '',
-      lat: Number.isFinite(Number(data.location?.lat)) ? Number(data.location.lat) : null,
-      lng: Number.isFinite(Number(data.location?.lng)) ? Number(data.location.lng) : null,
+      lat: toCoordinate(data.location?.lat),
+      lng: toCoordinate(data.location?.lng),
       placeId: data.location?.placeId ?? '',
     };
 

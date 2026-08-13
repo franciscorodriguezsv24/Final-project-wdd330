@@ -195,10 +195,37 @@ export class Store {
 
     /**
      * @type {Record<number, (store: Store) => void>}
-     * Add an entry here whenever SCHEMA_VERSION is bumped. Example:
-     *   2: (store) => { ...reshape every stored event... }
+     * Add an entry here whenever SCHEMA_VERSION is bumped.
      */
-    const migrations = {};
+    const migrations = {
+      /**
+       * Events created before the coordinate coercion was fixed stored
+       * latitude/longitude 0 for a hand-typed venue, because `Number(null)`
+       * is 0 and passes `Number.isFinite`. Those events request a map of
+       * Null Island and a forecast for the Gulf of Guinea, so reset the
+       * exact 0/0 pair back to "unknown".
+       */
+      2: (target) => {
+        const events = target.get(STORAGE_KEYS.events, []);
+        if (!Array.isArray(events)) return;
+
+        let repaired = 0;
+        const next = events.map((event) => {
+          const location = event?.location;
+          if (!location) return event;
+          if (location.lat === 0 && location.lng === 0) {
+            repaired += 1;
+            return { ...event, location: { ...location, lat: null, lng: null } };
+          }
+          return event;
+        });
+
+        if (repaired > 0) {
+          target.set(STORAGE_KEYS.events, next);
+          console.warn(`Store: repaired ${repaired} event(s) with 0/0 coordinates.`);
+        }
+      },
+    };
 
     for (let version = stored + 1; version <= SCHEMA_VERSION; version += 1) {
       const migration = migrations[version];

@@ -213,6 +213,7 @@
   "weather.forTime": "Pronóstico para alrededor de las {time}",
   "weather.cached": "Pronóstico guardado — no pudimos actualizarlo.",
   "weather.unavailable": "El pronóstico no está disponible en este momento.",
+  "weather.tooFarOut": "El pronóstico aparece unos {days} días antes de la actividad.",
   "calendar.heading": "Calendario",
   "calendar.subheading": "Las flechas mueven entre días. Re Pág y Av Pág cambian de mes. Los días sombreados son feriados.",
   "calendar.prevMonth": "Mes anterior",

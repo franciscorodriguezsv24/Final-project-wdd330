@@ -213,6 +213,7 @@
   "weather.forTime": "Forecast for around {time}",
   "weather.cached": "Saved forecast — we could not refresh it.",
   "weather.unavailable": "The forecast is unavailable right now.",
+  "weather.tooFarOut": "Forecast appears about {days} days before the event.",
   "calendar.heading": "Calendar",
   "calendar.subheading": "Arrow keys move between days. Page Up and Page Down change month. Shaded days are public holidays.",
   "calendar.prevMonth": "Previous month",

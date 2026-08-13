@@ -4,8 +4,14 @@
  * against. Nothing here depends on any other module.
  */
 
-/** Bumped whenever the shape of a stored record changes. @see Store#migrate */
-export const SCHEMA_VERSION = 1;
+/**
+ * Bumped whenever the shape or meaning of a stored record changes.
+ * @see Store#migrate
+ *
+ * v2 — repairs events written before `toCoordinate()` existed, where a
+ *      hand-typed venue stored latitude/longitude 0 instead of null.
+ */
+export const SCHEMA_VERSION = 2;
 
 /** Every localStorage key lives under this prefix. */
 export const NS = 'gather';

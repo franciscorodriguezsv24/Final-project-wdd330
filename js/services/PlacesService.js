@@ -78,6 +78,12 @@ export class PlacesService {
    * @param {number} [options.zoom]
    * @param {number} [options.width]
    * @param {number} [options.height]
+   * @param {boolean} [options.forceDirect] skip the proxy and use a local key.
+   *   The proxy is the default, but nothing has *proven* it exists at this
+   *   point — unlike the JSON endpoints, an image URL is handed to the browser
+   *   rather than fetched here, so there is no response to inspect. The caller
+   *   retries with this flag when the <img> fails to load, which is what makes
+   *   the map work under a plain static server as well as on Netlify.
    * @returns {Promise<string|null>} null when no key is reachable
    */
   static async staticMapUrl(coords, options = {}) {
@@ -99,7 +105,7 @@ export class PlacesService {
       marker: `lonlat:${lng},${lat};color:%23ff7a45;size:large`,
     };
 
-    if (!proxyUnavailable.geoapify) {
+    if (!options.forceDirect && !proxyUnavailable.geoapify) {
       return ApiClient.buildUrl(API.geoapify, { ...params, endpoint: 'staticmap' });
     }
 
