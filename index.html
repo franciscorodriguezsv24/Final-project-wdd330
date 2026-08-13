@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Gather — Plan activities your group actually shows up to</title>
+    <meta
+      name="description"
+      content="Gather turns the scattered logistics of a volunteer-run group activity into one shareable link: details, map, forecast, headcount, assignments and check-in."
+    />
+    <link rel="canonical" href="https://gather-wdd330.netlify.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gather" />
+    <meta property="og:title" content="Gather — from group chat chaos to one shareable link" />
+    <meta
+      property="og:description"
+      content="Create an event in under three minutes. Track RSVPs, assign who brings what, and check people in — no accounts, no install."
+    />
+    <meta property="og:url" content="https://gather-wdd330.netlify.app/" />
+    <meta property="og:image" content="https://gather-wdd330.netlify.app/assets/images/og-cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#16305C" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
+    <link rel="icon" href="assets/icons/sprite.svg#logo" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+
+    <!-- Applied before first paint so a dark-theme user never sees a white flash. -->
+    <script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('gather:settings') || '{}');
+          if (s.theme === 'dark' || s.theme === 'light') {
+            document.documentElement.setAttribute('data-theme', s.theme);
+          }
+        } catch (e) {
+          /* storage blocked — the media query default still applies */
+        }
+      })();
+    </script>
+  </head>
+
+  <body data-page="dashboard" data-title-key="page.dashboard.title">
+    <a class="skip-link" href="#main" data-i18n="a11y.skipToContent">Skip to content</a>
+
+    <div class="app">
+      <!-- Left rail on desktop; collapses to the bottom tab bar below 768px. -->
+      <nav class="rail" aria-label="Main">
+        <a class="rail__brand" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#logo" /></svg>
+          Gather
+        </a>
+        <a class="rail__link" href="index.html" aria-current="page">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#home" /></svg>
+          <span data-i18n="nav.dashboard">Dashboard</span>
+        </a>
+        <a class="rail__link" href="calendar.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#calendar" /></svg>
+          <span data-i18n="nav.calendar">Calendar</span>
+        </a>
+        <a class="rail__link" href="settings.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#settings" /></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </a>
+        <a class="rail__link" href="about.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#info" /></svg>
+          <span data-i18n="nav.about">About</span>
+        </a>
+        <a class="rail__link rail__create" href="new-event.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus" /></svg>
+          <span data-i18n="nav.create">New event</span>
+        </a>
+        <p class="rail__footer">WDD 330 · Final Project</p>
+      </nav>
+
+      <header class="appbar">
+        <a class="appbar__brand" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#logo" /></svg>
+          Gather
+        </a>
+        <div class="appbar__actions">
+          <button
+            class="btn btn--ghost btn--sm"
+            type="button"
+            data-action="toggle-theme"
+            data-i18n-attr="aria-label:action.toggleTheme"
+            aria-label="Switch theme"
+          >
+            <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#sun" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main" id="main">
+        <div class="page-header">
+          <h1 data-i18n="dashboard.heading">Your events</h1>
+          <p data-i18n="dashboard.subheading">
+            Everything you are planning, in one place. Tap an event to see the map, the forecast and
+            who is coming.
+          </p>
+        </div>
+
+        <!-- Static filter controls. The results below them are generated at runtime. -->
+        <section class="toolbar" aria-labelledby="filters-heading">
+          <h2 class="visually-hidden" id="filters-heading" data-i18n="dashboard.filters">
+            Filter and search
+          </h2>
+
+          <div class="searchbar">
+            <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#search" /></svg>
+            <label class="visually-hidden" for="search" data-i18n="dashboard.searchLabel">
+              Search by title or venue
+            </label>
+            <input
+              type="search"
+              id="search"
+              name="search"
+              data-i18n-attr="placeholder:dashboard.searchPlaceholder"
+              placeholder="Search events…"
+            />
+          </div>
+
+          <div class="filter-row" role="group" data-i18n-attr="aria-label:dashboard.statusFilter">
+            <button class="chip" type="button" data-filter="status" data-value="all" aria-pressed="true">
+              <span data-i18n="filter.all">All</span>
+            </button>
+            <button class="chip" type="button" data-filter="status" data-value="upcoming" aria-pressed="false">
+              <span data-i18n="filter.upcoming">Upcoming</span>
+            </button>
+            <button class="chip" type="button" data-filter="status" data-value="past" aria-pressed="false">
+              <span data-i18n="filter.past">Past</span>
+            </button>
+            <button class="chip" type="button" data-filter="status" data-value="cancelled" aria-pressed="false">
+              <span data-i18n="filter.cancelled">Cancelled</span>
+            </button>
+          </div>
+
+          <div class="cluster">
+            <div class="field" style="margin: 0; flex: 1 1 10rem">
+              <label class="visually-hidden" for="filter-type" data-i18n="dashboard.typeLabel">
+                Event type
+              </label>
+              <select id="filter-type" data-filter="type">
+                <option value="all" data-i18n="filter.allTypes">All types</option>
+              </select>
+            </div>
+            <div class="field" style="margin: 0; flex: 1 1 10rem">
+              <label class="visually-hidden" for="filter-month" data-i18n="dashboard.monthLabel">
+                Month
+              </label>
+              <select id="filter-month" data-filter="month">
+                <option value="all" data-i18n="filter.allMonths">All months</option>
+              </select>
+            </div>
+            <div class="field" style="margin: 0; flex: 1 1 10rem">
+              <label class="visually-hidden" for="filter-sort" data-i18n="dashboard.sortLabel">
+                Sort
+              </label>
+              <select id="filter-sort" data-filter="sort">
+                <option value="date-asc" data-i18n="sort.dateAsc">Soonest first</option>
+                <option value="date-desc" data-i18n="sort.dateDesc">Latest first</option>
+                <option value="fill-desc" data-i18n="sort.fillDesc">Most full</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="results-heading">
+          <div class="split">
+            <h2 id="results-heading" data-i18n="dashboard.results">Results</h2>
+            <!-- Filter results are announced here rather than silently swapped. -->
+            <p class="eyebrow" id="results-count" role="status" aria-live="polite"></p>
+          </div>
+
+          <ul class="card-grid" id="event-grid" data-region="grid"></ul>
+          <div id="grid-state"></div>
+        </section>
+      </main>
+
+      <nav class="tabbar" aria-label="Main">
+        <a class="tabbar__link" href="index.html" aria-current="page">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#home" /></svg>
+          <span data-i18n="nav.dashboard">Dashboard</span>
+        </a>
+        <a class="tabbar__link" href="calendar.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#calendar" /></svg>
+          <span data-i18n="nav.calendar">Calendar</span>
+        </a>
+        <a class="tabbar__create" href="new-event.html" data-i18n-attr="aria-label:nav.create">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus" /></svg>
+        </a>
+        <a class="tabbar__link" href="settings.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#settings" /></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </a>
+        <a class="tabbar__link" href="about.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#info" /></svg>
+          <span data-i18n="nav.about">About</span>
+        </a>
+      </nav>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

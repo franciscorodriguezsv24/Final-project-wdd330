@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Settings — Gather</title>
+    <meta
+      name="description"
+      content="Choose your language and theme, set the country used for holiday checks, and export or erase all of your data. Everything stays on your device."
+    />
+    <link rel="canonical" href="https://gather-wdd330.netlify.app/settings.html" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gather" />
+    <meta property="og:title" content="Settings — Gather" />
+    <meta property="og:description" content="Language, theme, holiday country, and your data." />
+    <meta property="og:url" content="https://gather-wdd330.netlify.app/settings.html" />
+    <meta name="twitter:card" content="summary" />
+
+    <meta name="theme-color" content="#16305C" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
+    <link rel="icon" href="assets/icons/sprite.svg#logo" type="image/svg+xml" />
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+
+    <script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('gather:settings') || '{}');
+          if (s.theme === 'dark' || s.theme === 'light') {
+            document.documentElement.setAttribute('data-theme', s.theme);
+          }
+        } catch (e) {
+          /* storage blocked */
+        }
+      })();
+    </script>
+  </head>
+
+  <body data-page="settings" data-title-key="page.settings.title">
+    <a class="skip-link" href="#main" data-i18n="a11y.skipToContent">Skip to content</a>
+
+    <div class="app">
+      <nav class="rail" aria-label="Main">
+        <a class="rail__brand" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#logo" /></svg>
+          Gather
+        </a>
+        <a class="rail__link" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#home" /></svg>
+          <span data-i18n="nav.dashboard">Dashboard</span>
+        </a>
+        <a class="rail__link" href="calendar.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#calendar" /></svg>
+          <span data-i18n="nav.calendar">Calendar</span>
+        </a>
+        <a class="rail__link" href="settings.html" aria-current="page">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#settings" /></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </a>
+        <a class="rail__link" href="about.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#info" /></svg>
+          <span data-i18n="nav.about">About</span>
+        </a>
+        <a class="rail__link rail__create" href="new-event.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus" /></svg>
+          <span data-i18n="nav.create">New event</span>
+        </a>
+        <p class="rail__footer">WDD 330 · Final Project</p>
+      </nav>
+
+      <header class="appbar">
+        <a class="appbar__brand" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#logo" /></svg>
+          Gather
+        </a>
+      </header>
+
+      <main class="main" id="main">
+        <div class="page-header">
+          <h1 data-i18n="settings.heading">Settings</h1>
+          <p data-i18n="settings.subheading">
+            Preferences are saved on this device and applied everywhere in the app.
+          </p>
+        </div>
+
+        <section class="panel" aria-labelledby="prefs-heading">
+          <h2 class="panel__title" id="prefs-heading" data-i18n="settings.preferences">Preferences</h2>
+
+          <div class="field">
+            <label for="setting-lang" data-i18n="settings.language">Language</label>
+            <select id="setting-lang" name="lang">
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
+            <p class="field__help" data-i18n="settings.languageHelp">
+              Changes every screen immediately, including dates and numbers.
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="setting-theme" data-i18n="settings.theme">Theme</label>
+            <select id="setting-theme" name="theme">
+              <option value="system" data-i18n="settings.themeSystem">Match my system</option>
+              <option value="light" data-i18n="settings.themeLight">Light</option>
+              <option value="dark" data-i18n="settings.themeDark">Dark</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="setting-country" data-i18n="settings.country">Country for holiday checks</label>
+            <select id="setting-country" name="country"></select>
+            <p class="field__help" data-i18n="settings.countryHelp">
+              Used to warn you when an event lands on a public holiday.
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="setting-capacity" data-i18n="settings.defaultCapacity">Default capacity</label>
+            <input type="number" id="setting-capacity" name="defaultCapacity" min="0" max="100000" />
+          </div>
+
+          <div class="field">
+            <label for="setting-units" data-i18n="settings.units">Units</label>
+            <select id="setting-units" name="units">
+              <option value="metric" data-i18n="settings.unitsMetric">Metric (°C, km/h)</option>
+              <option value="imperial" data-i18n="settings.unitsImperial">Imperial (°F, mph)</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="data-heading">
+          <h2 class="panel__title" id="data-heading" data-i18n="settings.yourData">Your data</h2>
+          <p class="muted" data-i18n="settings.dataHelp">
+            Gather has no accounts and no server. Everything you create lives in this browser and
+            never leaves the device except through a link you choose to share.
+          </p>
+
+          <dl class="spec" id="storage-stats" style="margin-block: var(--space-4)"></dl>
+
+          <div class="cluster">
+            <button class="btn btn--secondary" type="button" id="export-data">
+              <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#download" /></svg>
+              <span data-i18n="settings.exportAll">Export all data as JSON</span>
+            </button>
+            <button class="btn btn--secondary" type="button" id="clear-cache">
+              <span data-i18n="settings.clearCache">Clear cached API data</span>
+            </button>
+            <button class="btn btn--danger" type="button" id="erase-data">
+              <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#trash" /></svg>
+              <span data-i18n="settings.eraseAll">Erase everything</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <nav class="tabbar" aria-label="Main">
+        <a class="tabbar__link" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#home" /></svg>
+          <span data-i18n="nav.dashboard">Dashboard</span>
+        </a>
+        <a class="tabbar__link" href="calendar.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#calendar" /></svg>
+          <span data-i18n="nav.calendar">Calendar</span>
+        </a>
+        <a class="tabbar__create" href="new-event.html" data-i18n-attr="aria-label:nav.create">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus" /></svg>
+        </a>
+        <a class="tabbar__link" href="settings.html" aria-current="page">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#settings" /></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </a>
+        <a class="tabbar__link" href="about.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#info" /></svg>
+          <span data-i18n="nav.about">About</span>
+        </a>
+      </nav>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+  command = "echo 'No build step — static site with native ES modules.'"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Pretty URLs are not used: every view is a real HTML document so that each one
+# carries its own title, description, canonical URL and Open Graph tags.
+
+[[redirects]]
+  from = "/*"
+  status = 404
+  to = "/404.html"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

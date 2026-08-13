@@ -1,0 +1,33 @@
+{
+  "name": "Gather — Activity Planner",
+  "short_name": "Gather",
+  "description": "From group chat chaos to one shareable link. Plan activities, track RSVPs, assign who brings what, and check people in.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F7FB",
+  "theme_color": "#16305C",
+  "lang": "en",
+  "categories": ["productivity", "lifestyle", "social"],
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

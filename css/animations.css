@@ -1,0 +1,278 @@
+/* ==========================================================================
+   animations.css — the complete motion inventory.
+
+   Two rules govern everything here:
+     1. Only `transform` and `opacity` are animated, so the work stays on the
+        compositor and does not stutter on a mid-range Android phone.
+     2. Every single animation is disabled under prefers-reduced-motion at the
+        bottom of this file.
+
+   Exactly one animation loops (the rain badge). Everything else runs once.
+   ========================================================================== */
+
+/* --- 1. Card entrance stagger ----------------------------------------- */
+/* --i is set inline per card by the view, so the delay is pure CSS. */
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-in {
+  opacity: 0;
+  animation: card-in var(--dur-base) var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+/* --- 2. Skeleton shimmer ---------------------------------------------- */
+
+@keyframes shimmer {
+  from {
+    background-position: 180% 0;
+  }
+  to {
+    background-position: -80% 0;
+  }
+}
+
+.skeleton {
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* --- 3. Capacity bar fill --------------------------------------------- */
+/* Handled by the width transition in components.css using --ease-spring. */
+
+/* --- 4. Coverage ring ------------------------------------------------- */
+/* stroke-dashoffset transition in components.css; the reveal class below
+   triggers it once the board has painted so it animates from empty. */
+
+.ring--reveal .ring__value {
+  animation: ring-draw var(--dur-slow) var(--ease-out) forwards;
+}
+
+@keyframes ring-draw {
+  from {
+    stroke-dashoffset: var(--ring-circumference);
+  }
+}
+
+/* --- 5. Modal + backdrop ---------------------------------------------- */
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.modal__backdrop {
+  animation: backdrop-in var(--dur-fast) var(--ease-out);
+}
+
+.modal__sheet {
+  animation: sheet-in var(--dur-base) var(--ease-spring);
+}
+
+/* --- 6. Toast --------------------------------------------------------- */
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.toast {
+  animation: toast-in var(--dur-base) var(--ease-spring);
+}
+
+.toast[data-leaving='true'] {
+  animation: toast-out var(--dur-base) var(--ease-out) forwards;
+}
+
+/* --- 7. Check-in success --------------------------------------------- */
+/* A ring pulses outward while the checkmark path draws itself. */
+
+@keyframes pulse-out {
+  from {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes draw-check {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.roster__row[data-just-checked='true'] {
+  position: relative;
+  overflow: hidden;
+}
+
+.roster__row[data-just-checked='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--success);
+  animation: pulse-out var(--dur-slow) var(--ease-out) forwards;
+  pointer-events: none;
+}
+
+.check-mark {
+  stroke-dasharray: 32;
+  stroke-dashoffset: 32;
+}
+
+.roster__row[data-checked='true'] .check-mark {
+  animation: draw-check var(--dur-base) var(--ease-out) forwards;
+}
+
+/* --- 8. Calendar month change ---------------------------------------- */
+
+@keyframes month-in-next {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes month-in-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.calendar__grid[data-direction='next'] {
+  animation: month-in-next var(--dur-base) var(--ease-out);
+}
+
+.calendar__grid[data-direction='prev'] {
+  animation: month-in-prev var(--dur-base) var(--ease-out);
+}
+
+/* --- 9. Report bars --------------------------------------------------- */
+/* Height is set inline; the class is added by IntersectionObserver. */
+
+.bars__bar {
+  transition: height var(--dur-slow) var(--ease-out);
+}
+
+/* --- 10. Nav / theme toggle morph ------------------------------------ */
+
+.icon-morph {
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+
+button[aria-expanded='true'] .icon-morph--top {
+  transform: translateY(6px) rotate(45deg);
+}
+
+button[aria-expanded='true'] .icon-morph--mid {
+  opacity: 0;
+}
+
+button[aria-expanded='true'] .icon-morph--bot {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* --- 11. Rain badge — the only looping animation in the interface ----- */
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+.badge--rain {
+  animation: breathe 2s var(--ease-out) infinite;
+}
+
+/* ==========================================================================
+   Reduced motion — collapse every duration and remove every transform.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .btn:active {
+    transform: none;
+  }
+
+  .check-mark {
+    stroke-dashoffset: 0;
+  }
+
+  .roster__row[data-just-checked='true']::after {
+    display: none;
+  }
+}

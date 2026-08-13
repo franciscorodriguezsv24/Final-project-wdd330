@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Event report — Gather</title>
+    <meta
+      name="description"
+      content="A one-page post-event report: attendance rate, RSVP accuracy, assignment completion and budget variance, ready to print or forward."
+    />
+    <link rel="canonical" href="https://gather-wdd330.netlify.app/report.html" />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <meta name="theme-color" content="#16305C" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
+    <link rel="icon" href="assets/icons/sprite.svg#logo" type="image/svg+xml" />
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+
+    <script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('gather:settings') || '{}');
+          if (s.theme === 'dark' || s.theme === 'light') {
+            document.documentElement.setAttribute('data-theme', s.theme);
+          }
+        } catch (e) {
+          /* storage blocked */
+        }
+      })();
+    </script>
+  </head>
+
+  <body data-page="report" data-title-key="page.report.title">
+    <a class="skip-link" href="#main" data-i18n="a11y.skipToContent">Skip to content</a>
+
+    <div class="app">
+      <nav class="rail" aria-label="Main">
+        <a class="rail__brand" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#logo" /></svg>
+          Gather
+        </a>
+        <a class="rail__link" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#home" /></svg>
+          <span data-i18n="nav.dashboard">Dashboard</span>
+        </a>
+        <a class="rail__link" href="calendar.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#calendar" /></svg>
+          <span data-i18n="nav.calendar">Calendar</span>
+        </a>
+        <a class="rail__link" href="settings.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#settings" /></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </a>
+        <a class="rail__link" href="about.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#info" /></svg>
+          <span data-i18n="nav.about">About</span>
+        </a>
+        <p class="rail__footer">WDD 330 · Final Project</p>
+      </nav>
+
+      <header class="appbar">
+        <a class="appbar__brand" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#logo" /></svg>
+          Gather
+        </a>
+      </header>
+
+      <main class="main" id="main">
+        <div class="page-header">
+          <p class="eyebrow" id="report-event-title"></p>
+          <h1 data-i18n="report.heading">Event report</h1>
+          <p id="report-subtitle" class="muted"></p>
+        </div>
+
+        <div class="cluster no-print" style="margin-block-end: var(--space-6)">
+          <button class="btn btn--secondary" type="button" id="print-report">
+            <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#download" /></svg>
+            <span data-i18n="action.print">Print</span>
+          </button>
+          <a class="btn btn--ghost" id="report-back" href="index.html">
+            <span data-i18n="action.backToEvent">Back to event</span>
+          </a>
+        </div>
+
+        <section class="panel" aria-labelledby="headline-heading">
+          <h2 class="panel__title" id="headline-heading" data-i18n="report.headline">Headline numbers</h2>
+          <div class="stat-grid" id="report-stats"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="charts-heading">
+          <h2 class="panel__title" id="charts-heading" data-i18n="report.breakdown">Breakdown</h2>
+          <!-- Bars grow from zero when this section scrolls into view. -->
+          <div class="bars" id="report-bars" role="img" aria-label=""></div>
+          <dl class="spec" id="report-spec" style="margin-block-start: var(--space-6)"></dl>
+        </section>
+
+        <section class="panel" aria-labelledby="roster-report-heading">
+          <h2 class="panel__title" id="roster-report-heading" data-i18n="report.attendance">Attendance</h2>
+          <ul class="roster" id="report-roster"></ul>
+        </section>
+
+        <div id="report-state"></div>
+      </main>
+
+      <nav class="tabbar no-print" aria-label="Main">
+        <a class="tabbar__link" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#home" /></svg>
+          <span data-i18n="nav.dashboard">Dashboard</span>
+        </a>
+        <a class="tabbar__link" href="calendar.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#calendar" /></svg>
+          <span data-i18n="nav.calendar">Calendar</span>
+        </a>
+        <a class="tabbar__create" href="new-event.html" data-i18n-attr="aria-label:nav.create">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus" /></svg>
+        </a>
+        <a class="tabbar__link" href="settings.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#settings" /></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </a>
+        <a class="tabbar__link" href="about.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#info" /></svg>
+          <span data-i18n="nav.about">About</span>
+        </a>
+      </nav>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

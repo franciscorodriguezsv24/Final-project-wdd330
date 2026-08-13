@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Check-in — Gather</title>
+    <meta
+      name="description"
+      content="Door mode: show the event QR code and tap names as people arrive. Large tap targets, dark chrome for sunlight, and it keeps working with no signal."
+    />
+    <link rel="canonical" href="https://gather-wdd330.netlify.app/checkin.html" />
+    <!-- A live door roster is not something search engines should index. -->
+    <meta name="robots" content="noindex, nofollow" />
+
+    <meta name="theme-color" content="#0B1220" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
+    <link rel="icon" href="assets/icons/sprite.svg#logo" type="image/svg+xml" />
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+  </head>
+
+  <!-- data-page="checkin" forces the dark palette from themes.css. -->
+  <body data-page="checkin" data-title-key="page.checkin.title">
+    <a class="skip-link" href="#main" data-i18n="a11y.skipToContent">Skip to content</a>
+
+    <div class="app">
+      <header class="appbar">
+        <a class="appbar__brand" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#logo" /></svg>
+          <span data-i18n="checkin.mode">Check-in</span>
+        </a>
+        <div class="appbar__actions">
+          <a class="btn btn--ghost btn--sm" id="back-to-event" href="index.html">
+            <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#chevron-left" /></svg>
+            <span data-i18n="action.backToEvent">Back</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="main" id="main">
+        <h1 class="visually-hidden" data-i18n="checkin.heading">Check-in</h1>
+        <p class="eyebrow" id="checkin-event-title"></p>
+
+        <!-- Persistent counter: checked in versus expected, in real time. -->
+        <div class="checkin-counter" role="status" aria-live="polite">
+          <strong id="checkin-count">0</strong>
+          <span data-i18n="checkin.of">of</span>
+          <span id="checkin-expected">0</span>
+          <span data-i18n="checkin.arrived">arrived</span>
+        </div>
+
+        <section class="panel" aria-labelledby="qr-heading">
+          <h2 class="panel__title" id="qr-heading" data-i18n="checkin.qrTitle">Scan to open</h2>
+          <div id="qr-mount"></div>
+          <p class="field__help" data-i18n="checkin.qrHelp">
+            Point a phone camera at this code to open the event page. Print it for the door.
+          </p>
+          <div class="cluster no-print" style="margin-block-start: var(--space-4)">
+            <button class="btn btn--secondary btn--sm" type="button" id="print-qr">
+              <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#download" /></svg>
+              <span data-i18n="action.print">Print</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="roster-heading">
+          <div class="split">
+            <h2 class="panel__title" id="roster-heading" data-i18n="checkin.roster">Roster</h2>
+            <button class="btn btn--accent btn--sm no-print" type="button" id="add-walkup">
+              <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus" /></svg>
+              <span data-i18n="checkin.walkUp">Walk-up</span>
+            </button>
+          </div>
+          <p class="field__help" data-i18n="checkin.rosterHelp">
+            Tap a name to mark them as arrived. Tap again to undo.
+          </p>
+          <ul class="roster" id="roster-mount"></ul>
+          <div id="roster-state"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

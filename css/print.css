@@ -1,0 +1,88 @@
+/* ==========================================================================
+   print.css — the report and the check-in roster print as clean documents
+   the coordinator can hand to their leader.
+   ========================================================================== */
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #000000;
+    --text-muted: #444444;
+    --line: #cccccc;
+  }
+
+  @page {
+    margin: 1.5cm;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 11pt;
+  }
+
+  /* Chrome that carries no information on paper. */
+  .rail,
+  .tabbar,
+  .appbar,
+  .toolbar,
+  .sticky-action,
+  .toast-region,
+  .modal,
+  .skip-link,
+  .no-print {
+    display: none !important;
+  }
+
+  .main {
+    max-width: none;
+    padding: 0;
+  }
+
+  .app {
+    display: block;
+  }
+
+  .panel,
+  .card,
+  .stat {
+    border: 1px solid #cccccc;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  /* Bars are drawn with a border so they survive "no background graphics". */
+  .bars__bar {
+    background: #ffffff !important;
+    border: 1.5pt solid #000000;
+  }
+
+  .roster__row {
+    break-inside: avoid;
+    min-height: 0;
+    padding: 4pt 6pt;
+  }
+
+  /* Expand link targets so a printed page is still actionable. */
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 9pt;
+    color: #444444;
+    word-break: break-all;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}
+
+.print-only {
+  display: none;
+}

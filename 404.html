@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Page not found — Gather</title>
+    <meta name="description" content="That page does not exist. Head back to your events." />
+    <meta name="robots" content="noindex, follow" />
+
+    <meta name="theme-color" content="#16305C" />
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
+    <link rel="icon" href="assets/icons/sprite.svg#logo" type="image/svg+xml" />
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/themes.css" />
+
+    <script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('gather:settings') || '{}');
+          if (s.theme === 'dark' || s.theme === 'light') {
+            document.documentElement.setAttribute('data-theme', s.theme);
+          }
+        } catch (e) {
+          /* storage blocked */
+        }
+      })();
+    </script>
+  </head>
+
+  <body data-page="not-found">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="app">
+      <header class="appbar">
+        <a class="appbar__brand" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#logo" /></svg>
+          Gather
+        </a>
+      </header>
+
+      <main class="main" id="main">
+        <div class="state" style="margin-block-start: var(--space-12)">
+          <svg aria-hidden="true" focusable="false" class="icon">
+            <use href="assets/icons/sprite.svg#map" />
+          </svg>
+          <h1>We could not find that page</h1>
+          <p>
+            The link may be broken, or the event it pointed to may only exist on the device that
+            created it. Gather stores events locally, so a link without its share code has nothing
+            to open.
+          </p>
+          <div class="cluster" style="justify-content: center">
+            <a class="btn btn--accent" href="index.html">Go to your events</a>
+            <a class="btn btn--secondary" href="new-event.html">Create an event</a>
+          </div>
+        </div>
+      </main>
+
+      <nav class="tabbar" aria-label="Main">
+        <a class="tabbar__link" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#home" /></svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="tabbar__link" href="calendar.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#calendar" /></svg>
+          <span>Calendar</span>
+        </a>
+        <a class="tabbar__create" href="new-event.html" aria-label="New event">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus" /></svg>
+        </a>
+        <a class="tabbar__link" href="settings.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#settings" /></svg>
+          <span>Settings</span>
+        </a>
+        <a class="tabbar__link" href="about.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#info" /></svg>
+          <span>About</span>
+        </a>
+      </nav>
+    </div>
+  </body>
+</html>

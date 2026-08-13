@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>New event — Gather</title>
+    <meta
+      name="description"
+      content="Create an activity in three steps: the basics, place and time, then logistics. Gather checks the date against public holidays and warns you about clashes."
+    />
+    <link rel="canonical" href="https://gather-wdd330.netlify.app/new-event.html" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gather" />
+    <meta property="og:title" content="Create an event — Gather" />
+    <meta
+      property="og:description"
+      content="A guided three-step builder with holiday warnings, venue search and a live preview."
+    />
+    <meta property="og:url" content="https://gather-wdd330.netlify.app/new-event.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#16305C" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
+    <link rel="icon" href="assets/icons/sprite.svg#logo" type="image/svg+xml" />
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+
+    <script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('gather:settings') || '{}');
+          if (s.theme === 'dark' || s.theme === 'light') {
+            document.documentElement.setAttribute('data-theme', s.theme);
+          }
+        } catch (e) {
+          /* storage blocked */
+        }
+      })();
+    </script>
+  </head>
+
+  <body data-page="event-form" data-title-key="page.builder.title">
+    <a class="skip-link" href="#main" data-i18n="a11y.skipToContent">Skip to content</a>
+
+    <div class="app">
+      <nav class="rail" aria-label="Main">
+        <a class="rail__brand" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#logo" /></svg>
+          Gather
+        </a>
+        <a class="rail__link" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#home" /></svg>
+          <span data-i18n="nav.dashboard">Dashboard</span>
+        </a>
+        <a class="rail__link" href="calendar.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#calendar" /></svg>
+          <span data-i18n="nav.calendar">Calendar</span>
+        </a>
+        <a class="rail__link" href="settings.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#settings" /></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </a>
+        <a class="rail__link" href="about.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#info" /></svg>
+          <span data-i18n="nav.about">About</span>
+        </a>
+        <a class="rail__link rail__create" href="new-event.html" aria-current="page">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus" /></svg>
+          <span data-i18n="nav.create">New event</span>
+        </a>
+        <p class="rail__footer">WDD 330 · Final Project</p>
+      </nav>
+
+      <header class="appbar">
+        <a class="appbar__brand" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#logo" /></svg>
+          Gather
+        </a>
+        <div class="appbar__actions">
+          <button class="btn btn--ghost btn--sm" type="button" data-action="toggle-theme" aria-label="Switch theme">
+            <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#sun" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main" id="main">
+        <div class="page-header">
+          <h1 id="builder-heading" data-i18n="builder.heading">New event</h1>
+          <p data-i18n="builder.subheading">
+            Three short steps. Your progress is saved as you type, so a dropped connection will not
+            lose your work.
+          </p>
+        </div>
+
+        <div class="detail-layout">
+          <div>
+            <!-- Static step indicator; the panels below are authored HTML too. -->
+            <ol class="stepper" id="stepper">
+              <li class="stepper__item">
+                <button class="stepper__btn" type="button" aria-current="step">
+                  <span class="eyebrow">1</span>
+                  <span data-i18n="builder.step1">Basics</span>
+                </button>
+              </li>
+              <li class="stepper__item">
+                <button class="stepper__btn" type="button">
+                  <span class="eyebrow">2</span>
+                  <span data-i18n="builder.step2">Place &amp; time</span>
+                </button>
+              </li>
+              <li class="stepper__item">
+                <button class="stepper__btn" type="button">
+                  <span class="eyebrow">3</span>
+                  <span data-i18n="builder.step3">Logistics</span>
+                </button>
+              </li>
+            </ol>
+
+            <form id="event-form" novalidate>
+              <!-- Step 1 -->
+              <section class="panel step-panel" id="step-1" aria-labelledby="step-1-legend">
+                <fieldset>
+                  <legend id="step-1-legend" data-i18n="builder.step1">Basics</legend>
+
+                  <div class="field" data-field="title">
+                    <label for="title" data-i18n="field.title">Title</label>
+                    <input type="text" id="title" name="title" required maxlength="80" autocomplete="off" />
+                    <p class="field__help" data-i18n="field.titleHelp">
+                      What people will see in the chat, e.g. “Temple trip — San Salvador”.
+                    </p>
+                    <p class="field__error" id="title-error">
+                      <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#alert" /></svg>
+                      <span data-error-text></span>
+                    </p>
+                  </div>
+
+                  <div class="field" data-field="type">
+                    <label for="type" data-i18n="field.type">Type</label>
+                    <select id="type" name="type"></select>
+                    <p class="field__error" id="type-error">
+                      <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#alert" /></svg>
+                      <span data-error-text></span>
+                    </p>
+                  </div>
+
+                  <div class="field" data-field="description">
+                    <label for="description" data-i18n="field.description">Description</label>
+                    <textarea id="description" name="description" maxlength="600" rows="4"></textarea>
+                    <p class="field__error" id="description-error">
+                      <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#alert" /></svg>
+                      <span data-error-text></span>
+                    </p>
+                  </div>
+
+                  <div class="field" data-field="coverUrl">
+                    <label for="coverUrl" data-i18n="field.cover">Cover image URL</label>
+                    <input type="text" id="coverUrl" name="coverUrl" inputmode="url" autocomplete="off" />
+                    <p class="field__help" data-i18n="field.coverHelp">Optional.</p>
+                  </div>
+                </fieldset>
+              </section>
+
+              <!-- Step 2 -->
+              <section class="panel step-panel" id="step-2" aria-labelledby="step-2-legend" hidden>
+                <fieldset>
+                  <legend id="step-2-legend" data-i18n="builder.step2">Place &amp; time</legend>
+
+                  <div class="field autocomplete" data-field="location.name">
+                    <label for="venue" data-i18n="field.venue">Venue</label>
+                    <input type="text" id="venue" name="venue" required />
+                    <p class="field__help" data-i18n="field.venueHelp">
+                      Start typing to search real places, or just type a name and continue.
+                    </p>
+                    <p class="field__error" id="venue-error">
+                      <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#alert" /></svg>
+                      <span data-error-text></span>
+                    </p>
+                  </div>
+
+                  <p class="notice" id="venue-resolved" hidden>
+                    <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#pin" /></svg>
+                    <span id="venue-resolved-text"></span>
+                  </p>
+
+                  <div class="field" data-field="startISO">
+                    <label for="start" data-i18n="field.start">Starts</label>
+                    <input type="datetime-local" id="start" name="start" required />
+                    <p class="field__error" id="start-error">
+                      <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#alert" /></svg>
+                      <span data-error-text></span>
+                    </p>
+                  </div>
+
+                  <div class="field" data-field="endISO">
+                    <label for="end" data-i18n="field.end">Ends</label>
+                    <input type="datetime-local" id="end" name="end" />
+                    <p class="field__error" id="end-error">
+                      <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#alert" /></svg>
+                      <span data-error-text></span>
+                    </p>
+                  </div>
+
+                  <!-- Holiday and collision warnings are injected here. They advise;
+                       they never block the coordinator from continuing. -->
+                  <div id="date-warnings" aria-live="polite"></div>
+
+                  <div class="checkbox-row">
+                    <input type="checkbox" id="isOutdoor" name="isOutdoor" />
+                    <div>
+                      <label for="isOutdoor" data-i18n="field.outdoor">This activity is outdoors</label>
+                      <p class="field__help" data-i18n="field.outdoorHelp">
+                        Turns on the weather forecast and the rain-risk warning.
+                      </p>
+                    </div>
+                  </div>
+                </fieldset>
+              </section>
+
+              <!-- Step 3 -->
+              <section class="panel step-panel" id="step-3" aria-labelledby="step-3-legend" hidden>
+                <fieldset>
+                  <legend id="step-3-legend" data-i18n="builder.step3">Logistics</legend>
+
+                  <div class="field" data-field="capacity">
+                    <label for="capacity" data-i18n="field.capacity">Capacity</label>
+                    <input type="number" id="capacity" name="capacity" min="0" max="100000" step="1" />
+                    <p class="field__help" data-i18n="field.capacityHelp">
+                      Leave at 0 for no limit. Once it is reached, further RSVPs join a waitlist.
+                    </p>
+                    <p class="field__error" id="capacity-error">
+                      <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#alert" /></svg>
+                      <span data-error-text></span>
+                    </p>
+                  </div>
+
+                  <div class="field">
+                    <label for="need-label" data-i18n="field.needs">What do you need people to bring?</label>
+                    <div class="cluster">
+                      <input type="text" id="need-label" style="flex: 2 1 10rem" />
+                      <input
+                        type="number"
+                        id="need-qty"
+                        min="1"
+                        value="1"
+                        style="flex: 0 1 5rem"
+                        data-i18n-attr="aria-label:field.needsQty"
+                        aria-label="Quantity"
+                      />
+                      <button class="btn btn--secondary" type="button" id="add-need">
+                        <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus" /></svg>
+                        <span data-i18n="action.add">Add</span>
+                      </button>
+                    </div>
+                    <p class="field__help" data-i18n="field.needsHelp">
+                      e.g. “Sodas” × 6. Attendees claim these from the shared link.
+                    </p>
+                  </div>
+
+                  <ul class="board__list" id="needs-list" aria-live="polite"></ul>
+                </fieldset>
+              </section>
+
+              <div class="sticky-action">
+                <button class="btn btn--secondary" type="button" id="prev-step" hidden>
+                  <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#chevron-left" /></svg>
+                  <span data-i18n="action.back">Back</span>
+                </button>
+                <button class="btn btn--accent" type="button" id="next-step">
+                  <span data-i18n="action.next">Next</span>
+                  <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#chevron-right" /></svg>
+                </button>
+                <button class="btn btn--accent" type="submit" id="save-event" hidden>
+                  <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#check" /></svg>
+                  <span data-i18n="action.createEvent">Create event</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Live preview: updates as the form changes. -->
+          <aside class="detail-layout__rail" aria-labelledby="preview-heading">
+            <h2 class="eyebrow" id="preview-heading" data-i18n="builder.preview">Live preview</h2>
+            <ul class="card-grid" id="preview-mount"></ul>
+            <p class="field__help" id="draft-status" role="status" aria-live="polite"></p>
+          </aside>
+        </div>
+      </main>
+
+      <nav class="tabbar" aria-label="Main">
+        <a class="tabbar__link" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#home" /></svg>
+          <span data-i18n="nav.dashboard">Dashboard</span>
+        </a>
+        <a class="tabbar__link" href="calendar.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#calendar" /></svg>
+          <span data-i18n="nav.calendar">Calendar</span>
+        </a>
+        <a class="tabbar__create" href="new-event.html" aria-current="page" data-i18n-attr="aria-label:nav.create">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus" /></svg>
+        </a>
+        <a class="tabbar__link" href="settings.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#settings" /></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </a>
+        <a class="tabbar__link" href="about.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#info" /></svg>
+          <span data-i18n="nav.about">About</span>
+        </a>
+      </nav>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

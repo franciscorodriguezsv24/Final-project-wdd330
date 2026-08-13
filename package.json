@@ -1,0 +1,22 @@
+{
+  "name": "gather",
+  "version": "1.0.0",
+  "description": "Gather — from group chat chaos to one shareable link. A mobile-first activity planner built with vanilla JavaScript.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes serve . -l 3000",
+    "lint": "eslint js netlify scripts",
+    "lint:fix": "eslint js netlify scripts --fix",
+    "format": "prettier --write \"**/*.{js,css,html,json}\"",
+    "format:check": "prettier --check \"**/*.{js,css,html,json}\"",
+    "set-domain": "node scripts/set-domain.mjs"
+  },
+  "devDependencies": {
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2"
+  },
+  "author": "Alejandro Rodríguez",
+  "license": "MIT"
+}

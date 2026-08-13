@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /checkin.html
+Disallow: /report.html
+
+Sitemap: https://gather-wdd330.netlify.app/sitemap.xml

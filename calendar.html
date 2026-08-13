@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Calendar — Gather</title>
+    <meta
+      name="description"
+      content="A month view of every activity you are planning, with national holidays shaded so you can schedule around them at a glance."
+    />
+    <link rel="canonical" href="https://gather-wdd330.netlify.app/calendar.html" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gather" />
+    <meta property="og:title" content="Calendar — Gather" />
+    <meta
+      property="og:description"
+      content="See your whole month, with public holidays shaded in."
+    />
+    <meta property="og:url" content="https://gather-wdd330.netlify.app/calendar.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#16305C" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
+    <link rel="icon" href="assets/icons/sprite.svg#logo" type="image/svg+xml" />
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+
+    <script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('gather:settings') || '{}');
+          if (s.theme === 'dark' || s.theme === 'light') {
+            document.documentElement.setAttribute('data-theme', s.theme);
+          }
+        } catch (e) {
+          /* storage blocked */
+        }
+      })();
+    </script>
+  </head>
+
+  <body data-page="calendar" data-title-key="page.calendar.title">
+    <a class="skip-link" href="#main" data-i18n="a11y.skipToContent">Skip to content</a>
+
+    <div class="app">
+      <nav class="rail" aria-label="Main">
+        <a class="rail__brand" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#logo" /></svg>
+          Gather
+        </a>
+        <a class="rail__link" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#home" /></svg>
+          <span data-i18n="nav.dashboard">Dashboard</span>
+        </a>
+        <a class="rail__link" href="calendar.html" aria-current="page">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#calendar" /></svg>
+          <span data-i18n="nav.calendar">Calendar</span>
+        </a>
+        <a class="rail__link" href="settings.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#settings" /></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </a>
+        <a class="rail__link" href="about.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#info" /></svg>
+          <span data-i18n="nav.about">About</span>
+        </a>
+        <a class="rail__link rail__create" href="new-event.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus" /></svg>
+          <span data-i18n="nav.create">New event</span>
+        </a>
+        <p class="rail__footer">WDD 330 · Final Project</p>
+      </nav>
+
+      <header class="appbar">
+        <a class="appbar__brand" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#logo" /></svg>
+          Gather
+        </a>
+        <div class="appbar__actions">
+          <button class="btn btn--ghost btn--sm" type="button" data-action="toggle-theme" aria-label="Switch theme">
+            <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#sun" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main" id="main">
+        <div class="page-header">
+          <h1 data-i18n="calendar.heading">Calendar</h1>
+          <p data-i18n="calendar.subheading">
+            Arrow keys move between days. Page Up and Page Down change month. Shaded days are public
+            holidays.
+          </p>
+        </div>
+
+        <section class="panel" aria-labelledby="month-heading">
+          <div class="split" style="margin-block-end: var(--space-4)">
+            <h2 id="month-heading" aria-live="polite"></h2>
+            <div class="cluster">
+              <button class="btn btn--secondary btn--sm" type="button" id="prev-month">
+                <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#chevron-left" /></svg>
+                <span class="visually-hidden" data-i18n="calendar.prevMonth">Previous month</span>
+              </button>
+              <button class="btn btn--secondary btn--sm" type="button" id="today-btn">
+                <span data-i18n="calendar.today">Today</span>
+              </button>
+              <button class="btn btn--secondary btn--sm" type="button" id="next-month">
+                <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#chevron-right" /></svg>
+                <span class="visually-hidden" data-i18n="calendar.nextMonth">Next month</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Static weekday row; the grid below is built by hand from Date arithmetic. -->
+          <div class="calendar__head" id="weekday-row" aria-hidden="true"></div>
+          <div
+            class="calendar__grid"
+            id="calendar-grid"
+            role="grid"
+            data-i18n-attr="aria-label:calendar.gridLabel"
+            aria-label="Month grid"
+          ></div>
+        </section>
+
+        <section aria-labelledby="day-events-heading">
+          <div class="split">
+            <h2 id="day-events-heading" data-i18n="calendar.selectedDay">Selected day</h2>
+            <p class="eyebrow" id="day-count" role="status" aria-live="polite"></p>
+          </div>
+          <ul class="card-grid" id="day-events"></ul>
+          <div id="day-state"></div>
+        </section>
+      </main>
+
+      <nav class="tabbar" aria-label="Main">
+        <a class="tabbar__link" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#home" /></svg>
+          <span data-i18n="nav.dashboard">Dashboard</span>
+        </a>
+        <a class="tabbar__link" href="calendar.html" aria-current="page">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#calendar" /></svg>
+          <span data-i18n="nav.calendar">Calendar</span>
+        </a>
+        <a class="tabbar__create" href="new-event.html" data-i18n-attr="aria-label:nav.create">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus" /></svg>
+        </a>
+        <a class="tabbar__link" href="settings.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#settings" /></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </a>
+        <a class="tabbar__link" href="about.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#info" /></svg>
+          <span data-i18n="nav.about">About</span>
+        </a>
+      </nav>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

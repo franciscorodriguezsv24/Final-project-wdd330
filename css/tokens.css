@@ -1,0 +1,111 @@
+/* ==========================================================================
+   tokens.css — the single source of truth for every design decision.
+   Nothing below this file should hard-code a colour, size, or duration.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand palette -------------------------------------------------- */
+  /* Saturated tones are for fills, bars, icons and borders.
+     Their "deep" counterparts carry any text on a light background,
+     which is what keeps every pair above the WCAG AA 4.5:1 threshold. */
+  --midnight: #0f1b33;
+  --harbor: #16305c;
+  --signal: #2f6fed;
+  --signal-deep: #1f5ad6;
+  --sky-tint: #e8f0fe;
+  --ember: #ff7a45;
+  --ember-deep: #c2410c;
+  --ember-tint: #ffe7dc;
+  --mint: #1fa97a;
+  --mint-deep: #0b7c57;
+  --amber: #f2a93b;
+  --amber-deep: #8f5b00;
+  --coral: #e0483f;
+  --coral-deep: #b03a30;
+  --slate: #545e73;
+  --mist: #f5f7fb;
+
+  /* ---- Semantic surface tokens (light theme is the default) ----------- */
+  --bg: var(--mist);
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --text: var(--midnight);
+  --text-muted: var(--slate);
+  --primary: var(--signal);
+  --primary-text: var(--signal-deep);
+  --accent: var(--ember);
+  --accent-text: var(--ember-deep);
+  --accent-surface: var(--ember-tint);
+  --info-surface: var(--sky-tint);
+  --success: var(--mint);
+  --success-text: var(--mint-deep);
+  --warning: var(--amber);
+  --warning-text: var(--amber-deep);
+  --danger: var(--coral);
+  --danger-text: var(--coral-deep);
+  --line: #dfe4ee;
+  --on-primary: #ffffff;
+  --scrim: rgb(15 27 51 / 0.55);
+  --skeleton-base: #e9edf5;
+  --skeleton-sheen: #f7f9fd;
+
+  /* ---- Typography ----------------------------------------------------- */
+  /* Poppins / Inter / IBM Plex Mono are the intended faces. See README for
+     the self-hosting step; the stacks degrade to strong system equivalents. */
+  --font-display: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* 1.250 major third from a 16px base */
+  --step--2: 0.75rem; /* 12 */
+  --step--1: 0.875rem; /* 14 */
+  --step-0: 1rem; /* 16 */
+  --step-1: 1.25rem; /* 20 */
+  --step-2: 1.5625rem; /* 25 */
+  --step-3: 1.9375rem; /* 31 */
+  --step-4: 2.4375rem; /* 39 */
+  --step-5: 3.0625rem; /* 49 */
+
+  --leading-body: 1.55;
+  --leading-heading: 1.15;
+  --measure: 68ch;
+
+  /* ---- Spacing (4px base) --------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* ---- Radii ---------------------------------------------------------- */
+  --radius-input: 10px;
+  --radius-button: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  /* ---- Elevation — three levels only ---------------------------------- */
+  --shadow-rest: 0 1px 2px rgb(15 27 51 / 0.06);
+  --shadow-raised: 0 4px 12px rgb(15 27 51 / 0.1);
+  --shadow-modal: 0 16px 40px rgb(15 27 51 / 0.18);
+
+  /* ---- Motion --------------------------------------------------------- */
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 420ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- Layout --------------------------------------------------------- */
+  --rail-width: 15rem;
+  --tabbar-height: 4rem;
+  --content-max: 75rem;
+  --tap-min: 2.75rem; /* 44px */
+  --tap-checkin: 3.5rem; /* 56px */
+  --z-sticky: 10;
+  --z-rail: 20;
+  --z-toast: 40;
+  --z-modal: 50;
+}

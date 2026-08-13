@@ -1,0 +1,79 @@
+/* ==========================================================================
+   themes.css — dark theme overrides.
+   Only semantic tokens are redefined; the brand palette never changes.
+   Two selectors are needed: an explicit user choice (data-theme) always wins,
+   and the "system" setting falls through to prefers-color-scheme.
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0b1220;
+    --surface: #131a2a;
+    --surface-raised: #1a2338;
+    --text: #e6eaf3;
+    --text-muted: #9aa6bf;
+    --primary: #7fa9ff;
+    --primary-text: #7fa9ff;
+    --accent: #ff9466;
+    --accent-text: #ff9466;
+    --accent-surface: #3a1f14;
+    --info-surface: #16233d;
+    --success: #35c795;
+    --success-text: #4fd6a8;
+    --warning: #f5bb60;
+    --warning-text: #f5bb60;
+    --danger: #f0665d;
+    --danger-text: #ff8a82;
+    --line: #25304a;
+    --on-primary: #0b1220;
+    --scrim: rgb(3 7 18 / 0.7);
+    --skeleton-base: #1b2437;
+    --skeleton-sheen: #26314a;
+
+    --shadow-rest: 0 0 0 1px rgb(255 255 255 / 0.04);
+    --shadow-raised: 0 0 0 1px rgb(255 255 255 / 0.07);
+    --shadow-modal: 0 16px 40px rgb(0 0 0 / 0.6);
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #0b1220;
+  --surface: #131a2a;
+  --surface-raised: #1a2338;
+  --text: #e6eaf3;
+  --text-muted: #9aa6bf;
+  --primary: #7fa9ff;
+  --primary-text: #7fa9ff;
+  --accent: #ff9466;
+  --accent-text: #ff9466;
+  --accent-surface: #3a1f14;
+  --info-surface: #16233d;
+  --success: #35c795;
+  --success-text: #4fd6a8;
+  --warning: #f5bb60;
+  --warning-text: #f5bb60;
+  --danger: #f0665d;
+  --danger-text: #ff8a82;
+  --line: #25304a;
+  --on-primary: #0b1220;
+  --scrim: rgb(3 7 18 / 0.7);
+  --skeleton-base: #1b2437;
+  --skeleton-sheen: #26314a;
+
+  --shadow-rest: 0 0 0 1px rgb(255 255 255 / 0.04);
+  --shadow-raised: 0 0 0 1px rgb(255 255 255 / 0.07);
+  --shadow-modal: 0 16px 40px rgb(0 0 0 / 0.6);
+}
+
+/* Check-in mode always runs dark chrome — it is used outdoors, in sunlight,
+   where an inverted screen is both more legible and easier on the battery. */
+body[data-page='checkin'] {
+  --bg: #0b1220;
+  --surface: #131a2a;
+  --surface-raised: #1a2338;
+  --text: #e6eaf3;
+  --text-muted: #9aa6bf;
+  --line: #25304a;
+  --skeleton-base: #1b2437;
+  --skeleton-sheen: #26314a;
+}

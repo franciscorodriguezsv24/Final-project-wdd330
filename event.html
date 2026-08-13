@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Event — Gather</title>
+    <meta
+      name="description"
+      content="Event details, map, weather outlook, RSVP and the who-brings-what board. No account needed — open the link, tap going, claim an item."
+    />
+    <link rel="canonical" href="https://gather-wdd330.netlify.app/event.html" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Gather" />
+    <meta property="og:title" content="You are invited — Gather" />
+    <meta
+      property="og:description"
+      content="Tap to RSVP, get directions, and claim what you will bring."
+    />
+    <meta property="og:url" content="https://gather-wdd330.netlify.app/event.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#16305C" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
+    <link rel="icon" href="assets/icons/sprite.svg#logo" type="image/svg+xml" />
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+
+    <!-- Event structured data, filled in at runtime from the loaded event. -->
+    <script type="application/ld+json" id="event-jsonld">
+      { "@context": "https://schema.org", "@type": "Event" }
+    </script>
+
+    <script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('gather:settings') || '{}');
+          if (s.theme === 'dark' || s.theme === 'light') {
+            document.documentElement.setAttribute('data-theme', s.theme);
+          }
+        } catch (e) {
+          /* storage blocked */
+        }
+      })();
+    </script>
+  </head>
+
+  <body data-page="event-detail" data-title-key="page.event.title">
+    <a class="skip-link" href="#main" data-i18n="a11y.skipToContent">Skip to content</a>
+
+    <div class="app">
+      <nav class="rail" aria-label="Main">
+        <a class="rail__brand" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#logo" /></svg>
+          Gather
+        </a>
+        <a class="rail__link" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#home" /></svg>
+          <span data-i18n="nav.dashboard">Dashboard</span>
+        </a>
+        <a class="rail__link" href="calendar.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#calendar" /></svg>
+          <span data-i18n="nav.calendar">Calendar</span>
+        </a>
+        <a class="rail__link" href="settings.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#settings" /></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </a>
+        <a class="rail__link" href="about.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#info" /></svg>
+          <span data-i18n="nav.about">About</span>
+        </a>
+        <a class="rail__link rail__create" href="new-event.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus" /></svg>
+          <span data-i18n="nav.create">New event</span>
+        </a>
+        <p class="rail__footer">WDD 330 · Final Project</p>
+      </nav>
+
+      <header class="appbar">
+        <a class="appbar__brand" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#logo" /></svg>
+          Gather
+        </a>
+        <div class="appbar__actions">
+          <button class="btn btn--ghost btn--sm" type="button" data-action="toggle-theme" aria-label="Switch theme">
+            <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#sun" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main" id="main">
+        <!-- The hero is authored statically so the page always carries exactly
+             one level-one heading and a valid hierarchy, even before the view
+             runs or if JavaScript fails entirely. The view fills these nodes in
+             place rather than replacing the region. -->
+        <div id="event-hero">
+          <div class="hero" id="event-hero-card">
+            <img class="hero__img" id="event-cover" src="" alt="" hidden />
+            <div class="hero__body">
+              <h1 id="event-title" data-i18n="event.loading">Loading event…</h1>
+              <div class="hero__meta" id="event-meta"></div>
+              <div class="cluster" id="event-badges"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-layout" id="event-body" hidden>
+          <div class="stack">
+            <section class="panel" aria-labelledby="about-heading">
+              <h2 class="panel__title" id="about-heading" data-i18n="event.about">About</h2>
+              <div id="event-description"></div>
+              <dl class="spec" id="event-spec"></dl>
+            </section>
+
+            <section class="panel" aria-labelledby="rsvp-heading">
+              <h2 class="panel__title" id="rsvp-heading" data-i18n="event.whoIsComing">Who is coming</h2>
+              <div id="capacity-mount"></div>
+              <div id="attendee-mount"></div>
+            </section>
+
+            <section class="panel" aria-labelledby="board-heading">
+              <h2 class="panel__title" id="board-heading" data-i18n="event.whoBringsWhat">
+                Who brings what
+              </h2>
+              <div id="board-mount"></div>
+            </section>
+
+            <section class="panel no-print" aria-labelledby="share-heading">
+              <h2 class="panel__title" id="share-heading" data-i18n="event.share">Share &amp; export</h2>
+              <p class="muted" data-i18n="event.shareHelp">
+                One link carries the whole event. Anyone who opens it can RSVP and claim an item —
+                no account, no install.
+              </p>
+              <div class="cluster" style="margin-block-start: var(--space-4)">
+                <button class="btn btn--accent" type="button" id="copy-link">
+                  <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#copy" /></svg>
+                  <span data-i18n="action.copyLink">Copy link</span>
+                </button>
+                <button class="btn btn--secondary" type="button" id="native-share" hidden>
+                  <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#share" /></svg>
+                  <span data-i18n="action.share">Share</span>
+                </button>
+                <button class="btn btn--secondary" type="button" id="copy-summary">
+                  <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#copy" /></svg>
+                  <span data-i18n="action.copySummary">Copy chat summary</span>
+                </button>
+                <button class="btn btn--secondary" type="button" id="download-ics">
+                  <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#download" /></svg>
+                  <span data-i18n="action.addToCalendar">Add to calendar</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="panel no-print" aria-labelledby="manage-heading" id="manage-panel">
+              <h2 class="panel__title" id="manage-heading" data-i18n="event.manage">Manage</h2>
+              <div class="cluster">
+                <a class="btn btn--secondary" id="checkin-link" href="checkin.html">
+                  <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#qr" /></svg>
+                  <span data-i18n="action.checkIn">Check-in mode</span>
+                </a>
+                <a class="btn btn--secondary" id="report-link" href="report.html">
+                  <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#chart" /></svg>
+                  <span data-i18n="action.report">Report</span>
+                </a>
+                <button class="btn btn--secondary" type="button" id="cancel-event">
+                  <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#close" /></svg>
+                  <span data-i18n="action.cancelEvent">Cancel event</span>
+                </button>
+                <button class="btn btn--danger" type="button" id="delete-event">
+                  <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#trash" /></svg>
+                  <span data-i18n="action.delete">Delete</span>
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <!-- Context rail. Below 900px this moves ABOVE the assignment board,
+               because map and forecast matter most on a phone at the venue. -->
+          <aside class="detail-layout__rail stack" aria-labelledby="context-heading">
+            <h2 class="visually-hidden" id="context-heading" data-i18n="event.context">
+              Map and forecast
+            </h2>
+            <div id="weather-mount"></div>
+            <div id="map-mount"></div>
+          </aside>
+        </div>
+
+        <div class="sticky-action no-print" id="rsvp-bar" hidden>
+          <button class="btn btn--accent" type="button" data-rsvp="going">
+            <span data-i18n="rsvp.imGoing">I'm going</span>
+          </button>
+          <button class="btn btn--secondary" type="button" data-rsvp="maybe">
+            <span data-i18n="rsvp.maybe">Maybe</span>
+          </button>
+          <button class="btn btn--secondary" type="button" data-rsvp="declined">
+            <span data-i18n="rsvp.cant">Can't</span>
+          </button>
+        </div>
+
+        <div id="event-state"></div>
+      </main>
+
+      <nav class="tabbar" aria-label="Main">
+        <a class="tabbar__link" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#home" /></svg>
+          <span data-i18n="nav.dashboard">Dashboard</span>
+        </a>
+        <a class="tabbar__link" href="calendar.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#calendar" /></svg>
+          <span data-i18n="nav.calendar">Calendar</span>
+        </a>
+        <a class="tabbar__create" href="new-event.html" data-i18n-attr="aria-label:nav.create">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus" /></svg>
+        </a>
+        <a class="tabbar__link" href="settings.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#settings" /></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </a>
+        <a class="tabbar__link" href="about.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#info" /></svg>
+          <span data-i18n="nav.about">About</span>
+        </a>
+      </nav>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

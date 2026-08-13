@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>About Gather — how it works and what it stores</title>
+    <meta
+      name="description"
+      content="Gather is a no-account activity planner for volunteer coordinators, built with plain HTML, CSS and JavaScript. Learn what it stores, what it never stores, and which APIs it uses."
+    />
+    <link rel="canonical" href="https://gather-wdd330.netlify.app/about.html" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gather" />
+    <meta property="og:title" content="About Gather" />
+    <meta
+      property="og:description"
+      content="A no-account activity planner for volunteer coordinators. Your data stays on your device."
+    />
+    <meta property="og:url" content="https://gather-wdd330.netlify.app/about.html" />
+    <meta name="twitter:card" content="summary" />
+
+    <meta name="theme-color" content="#16305C" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
+    <link rel="icon" href="assets/icons/sprite.svg#logo" type="image/svg+xml" />
+
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+
+    <script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('gather:settings') || '{}');
+          if (s.theme === 'dark' || s.theme === 'light') {
+            document.documentElement.setAttribute('data-theme', s.theme);
+          }
+        } catch (e) {
+          /* storage blocked */
+        }
+      })();
+    </script>
+  </head>
+
+  <body data-page="about" data-title-key="page.about.title">
+    <a class="skip-link" href="#main" data-i18n="a11y.skipToContent">Skip to content</a>
+
+    <div class="app">
+      <nav class="rail" aria-label="Main">
+        <a class="rail__brand" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#logo" /></svg>
+          Gather
+        </a>
+        <a class="rail__link" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#home" /></svg>
+          <span data-i18n="nav.dashboard">Dashboard</span>
+        </a>
+        <a class="rail__link" href="calendar.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#calendar" /></svg>
+          <span data-i18n="nav.calendar">Calendar</span>
+        </a>
+        <a class="rail__link" href="settings.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#settings" /></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </a>
+        <a class="rail__link" href="about.html" aria-current="page">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#info" /></svg>
+          <span data-i18n="nav.about">About</span>
+        </a>
+        <a class="rail__link rail__create" href="new-event.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus" /></svg>
+          <span data-i18n="nav.create">New event</span>
+        </a>
+        <p class="rail__footer">WDD 330 · Final Project</p>
+      </nav>
+
+      <header class="appbar">
+        <a class="appbar__brand" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#logo" /></svg>
+          Gather
+        </a>
+      </header>
+
+      <main class="main" id="main">
+        <div class="page-header">
+          <h1>About Gather</h1>
+          <p>
+            From group chat chaos to one shareable link. Gather is a mobile-first activity planner
+            for the person who volunteers to organise the activity — not a project manager, and not
+            a company.
+          </p>
+        </div>
+
+        <section class="panel" aria-labelledby="problem-heading">
+          <h2 class="panel__title" id="problem-heading">The problem</h2>
+          <p>
+            A single volunteer-run event usually ends up scattered across five places at once: a
+            WhatsApp thread for the announcement, a spreadsheet for the sign-up list, a paper roster
+            at the door, a screenshot of a map pin, and the coordinator's own memory for everything
+            else.
+          </p>
+          <p>That split causes the same failures every cycle:</p>
+          <ul>
+            <li>Nobody knows the real headcount, so food and transport are bought against a guess.</li>
+            <li>Assignments get dropped or duplicated — three people bring soda, nobody brings the speaker.</li>
+            <li>Date changes posted at message 200 are invisible to anyone who muted the group.</li>
+            <li>An outdoor activity gets scheduled into a rainy afternoon, or onto a national holiday.</li>
+            <li>Attendance is never recorded, so the next coordinator re-learns everything from zero.</li>
+          </ul>
+        </section>
+
+        <section class="panel" aria-labelledby="privacy-heading">
+          <h2 class="panel__title" id="privacy-heading">What Gather stores</h2>
+          <p>
+            There are no accounts and there is no server database. Everything you create is written
+            to this browser's local storage, and it never leaves the device except through a link
+            you deliberately choose to share.
+          </p>
+          <p><strong>Stored on your device:</strong> your events, RSVP names, assignment claims, budget lines, and your language and theme preferences.</p>
+          <p>
+            <strong>Never stored:</strong> no passwords, no email addresses, no phone numbers, and
+            no location tracking. Attendee records hold a display name and nothing else.
+          </p>
+          <p>
+            You can export everything as JSON or erase all of it at any time from
+            <a href="settings.html">Settings</a>.
+          </p>
+        </section>
+
+        <section class="panel" aria-labelledby="apis-heading">
+          <h2 class="panel__title" id="apis-heading">Data sources</h2>
+          <p>Gather uses four third-party APIs. Two of them need no key at all.</p>
+          <dl class="spec">
+            <div>
+              <dt>Venue search &amp; maps</dt>
+              <dd><a href="https://www.geoapify.com/" rel="noopener noreferrer" target="_blank">Geoapify</a></dd>
+            </div>
+            <div>
+              <dt>Weather forecast</dt>
+              <dd>
+                <a href="https://openweathermap.org/forecast5" rel="noopener noreferrer" target="_blank">
+                  OpenWeatherMap
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Public holidays</dt>
+              <dd><a href="https://date.nager.at/" rel="noopener noreferrer" target="_blank">Nager.Date</a></dd>
+            </div>
+            <div>
+              <dt>QR codes</dt>
+              <dd><a href="https://goqr.me/api/" rel="noopener noreferrer" target="_blank">QR Server</a></dd>
+            </div>
+          </dl>
+          <p>
+            Map data is © OpenStreetMap contributors. Requests that need an API key are routed
+            through a small serverless function so that no secret is ever shipped to your browser.
+          </p>
+        </section>
+
+        <section class="panel" aria-labelledby="tech-heading">
+          <h2 class="panel__title" id="tech-heading">How it is built</h2>
+          <p>
+            Gather is written in plain HTML, CSS and JavaScript with no frameworks, no libraries and
+            no build step. The month calendar, the accessible venue autocomplete, the RFC 5545
+            calendar file writer, the publish/subscribe state layer and the caching fetch client are
+            all hand-written ES modules.
+          </p>
+          <p>
+            It is fully keyboard operable, honours <code>prefers-reduced-motion</code> and
+            <code>prefers-color-scheme</code>, and every colour pair in the palette clears WCAG AA
+            contrast.
+          </p>
+          <p class="muted">
+            Built by Alejandro Rodríguez for WDD 330 — Web Frontend Development II, BYU-Idaho
+            Pathway.
+          </p>
+        </section>
+      </main>
+
+      <nav class="tabbar" aria-label="Main">
+        <a class="tabbar__link" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#home" /></svg>
+          <span data-i18n="nav.dashboard">Dashboard</span>
+        </a>
+        <a class="tabbar__link" href="calendar.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#calendar" /></svg>
+          <span data-i18n="nav.calendar">Calendar</span>
+        </a>
+        <a class="tabbar__create" href="new-event.html" data-i18n-attr="aria-label:nav.create">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus" /></svg>
+        </a>
+        <a class="tabbar__link" href="settings.html">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#settings" /></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </a>
+        <a class="tabbar__link" href="about.html" aria-current="page">
+          <svg aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#info" /></svg>
+          <span data-i18n="nav.about">About</span>
+        </a>
+      </nav>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
