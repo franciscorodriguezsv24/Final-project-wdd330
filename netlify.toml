@@ -6,6 +6,21 @@
 [functions]
   node_bundler = "esbuild"
 
+# Because there is no build step, the publish directory IS the project root.
+# A .env is git-ignored so it should never reach a deploy, but these forced
+# rules make that a guarantee rather than an assumption.
+[[redirects]]
+  from = "/.env"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.env.*"
+  to = "/404.html"
+  status = 404
+  force = true
+
 # Pretty URLs are not used: every view is a real HTML document so that each one
 # carries its own title, description, canonical URL and Open Graph tags.
 

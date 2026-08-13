@@ -72,18 +72,33 @@ Set them once in the Netlify UI (*Site configuration → Environment variables*)
 locally in a `.env` file that `netlify dev` reads. Both providers also support
 HTTP-referrer restrictions in their dashboards — worth turning on.
 
-**Local fallback.** If the proxy is not reachable — a plain static server, or a
-grader opening the project without Netlify — the services fall back to calling the
-provider directly with a key read from a git-ignored file:
+**Locally**, keys live in a standard git-ignored `.env`:
 
 ```bash
-cp js/config/env.example.js js/config/env.js   # then paste your keys in
+cp .env.example .env     # then paste your keys in
+npm run dev
 ```
 
-`js/config/env.js` is in `.gitignore` and must never be committed. The fallback is
-only attempted after the proxy returns 404, so in production the request is never
-made. Without either, the map and forecast degrade to a designed "unavailable"
-state — everything else in the app keeps working.
+Both consumers read that one file, and you do not have to think about which is
+active:
+
+| Command | How the key is used |
+| ------- | ------------------- |
+| `netlify dev` | `.env` is read natively and injected into the functions as `process.env.*`. The browser never sees a key — same path as production. |
+| `npm run dev` | There is no server to inject anything, so `scripts/sync-env.mjs` mirrors `.env` into `js/config/env.js` for the browser fallback. It runs automatically. |
+
+A browser with no build step cannot read a `.env` file — there is no bundler to
+inline it and `.env` is not valid JavaScript to import — which is the only
+reason the generated file exists. `js/config/env.js` is a build artifact: it is
+git-ignored, regenerated on every `npm run dev`, and safe to delete.
+
+The fallback is only attempted after the proxy returns 404, so in production the
+request is never made. Without any key at all, the map and forecast degrade to a
+designed "unavailable" state and everything else keeps working.
+
+> **Why `.env` is blocked from being served.** There is no build step, so the
+> publish directory *is* the project root — a plain `.env` would otherwise be
+> readable at `/.env`. Both `serve.json` and `netlify.toml` return 404 for it.
 
 **Nager.Date and QR Server need no key at all**, which is why the holiday warning
 and the check-in QR code work out of the box.

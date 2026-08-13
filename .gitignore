@@ -2,6 +2,7 @@ node_modules/
 .netlify/
 .DS_Store
 *.log
+.claude/
 
 # Local API key fallback — never commit real keys.
 js/config/env.js

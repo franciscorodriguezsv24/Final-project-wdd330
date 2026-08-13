@@ -5,7 +5,8 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "npx --yes serve . -l 3000",
+    "dev": "node scripts/sync-env.mjs && npx --yes serve . -l 3000",
+    "env:sync": "node scripts/sync-env.mjs",
     "lint": "eslint js netlify scripts",
     "lint:fix": "eslint js netlify scripts --fix",
     "format": "prettier --write \"**/*.{js,css,html,json}\"",

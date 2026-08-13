@@ -1,5 +1,10 @@
 {
   "cleanUrls": false,
   "trailingSlash": false,
-  "directoryListing": false
+  "directoryListing": false,
+  "redirects": [
+    { "source": "/.env", "destination": "/404.html", "type": 302 },
+    { "source": "/.env.:suffix", "destination": "/404.html", "type": 302 },
+    { "source": "/.git/:path*", "destination": "/404.html", "type": 302 }
+  ]
 }
