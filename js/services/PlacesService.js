@@ -102,7 +102,11 @@ export class PlacesService {
       scaleFactor: 2,
       center: `lonlat:${lng},${lat}`,
       zoom,
-      marker: `lonlat:${lng},${lat};color:%23ff7a45;size:large`,
+      // The colour must be a raw '#'. Pre-encoding it as '%23' is a trap:
+      // ApiClient.buildUrl passes every value through URLSearchParams, which
+      // escapes the '%' itself and sends '%2523'. Geoapify then rejects the
+      // whole marker with a 400. Let the URL layer do the encoding once.
+      marker: `lonlat:${lng},${lat};color:#ff7a45;size:large`,
     };
 
     if (!options.forceDirect && !proxyUnavailable.geoapify) {
