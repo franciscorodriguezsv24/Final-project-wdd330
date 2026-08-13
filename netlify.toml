@@ -36,12 +36,27 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
+# JavaScript and CSS must revalidate on every request.
+#
+# There is no build step, so filenames are NOT content-hashed — main.js is
+# always main.js. A long max-age on an unversioned filename means a browser
+# keeps serving the old module for the full duration and never asks whether it
+# changed, which is exactly how a deployed fix can appear not to have shipped.
+#
+# Netlify sends strong ETags, so revalidation is a cheap 304 with no body.
 [[headers]]
   for = "/css/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/js/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Icons and images are genuinely stable and are the largest files, so they keep
+# a real cache lifetime.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
