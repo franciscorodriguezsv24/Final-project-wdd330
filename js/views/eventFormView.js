@@ -179,11 +179,25 @@ function bindForm() {
       case 'end':
         draft = draft.with({ endISO: localToISO(target.value) });
         break;
-      case 'venue':
+      case 'venue': {
+        // Selecting from the listbox sets the input's value programmatically,
+        // which means a `change` event still fires when the field later blurs.
+        // Without this guard that echo would run the branch below and wipe the
+        // coordinates we had just geocoded — the venue would look resolved but
+        // carry no lat/lng, so no map and no forecast.
+        const unchanged = target.value === draft.location.name;
+        if (unchanged && draft.hasCoordinates) return;
+
         // Typing a name by hand is a supported path: the geocoder does not know
         // every church cultural hall, and the event must still be creatable.
-        draft = draft.with({ location: { name: target.value, address: '', lat: null, lng: null } });
+        // Editing the text after a selection correctly discards the old
+        // coordinates, because they no longer describe what is written.
+        draft = draft.with({
+          location: { name: target.value, address: '', lat: null, lng: null },
+        });
+        qs('#venue-resolved').hidden = true;
         break;
+      }
       default:
         return;
     }
